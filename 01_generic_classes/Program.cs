@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace _01_generic_classes
 {
     // -----------
-    //   Genrics
+    //   Generics
     // -----------
     /* Classes
      * Structures
@@ -94,7 +94,11 @@ namespace _01_generic_classes
             array = new Type[size];
             for (int i = 0; i < array.Length; i++)
             {
-                array[i] = default(Type);
+                // default values for types:
+                // - number = 0
+                // - classes = null
+                // - bool = false
+                array[i] = default;
             }
         }
 
@@ -161,7 +165,7 @@ namespace _01_generic_classes
         {
             return $"X: {X}, Y: {Y}";
         }
-    }
+        }
 
     class Vector<T> where T : struct, IComparable<T> // required by Point<T1, T2>
     {
@@ -209,6 +213,8 @@ namespace _01_generic_classes
             MyArray<bool> myArray2 = new MyArray<bool>();
             myArray2.AddElement(true);
             Console.WriteLine(myArray2.ToString());
+
+            MyArray<Point<int, int>> points = new MyArray<Point<int, int>>();
 
             Point<int, double> p = new Point<int, double>(5, 6.7);
             Console.WriteLine(p);
